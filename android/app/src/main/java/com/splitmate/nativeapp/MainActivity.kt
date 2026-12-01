@@ -173,10 +173,10 @@ private fun events(groups:List<JSONObject>)=groups.flatMap{g->g.objects("expense
  var receipt by remember{mutableStateOf(edit?.takeUnless{it.isNull("receipt")}?.optString("receipt"))}
  var payer by remember(gid){mutableStateOf(edit?.optString("payer")?:memberId(g))}
  var multiple by remember(gid){mutableStateOf((edit?.paid()?.size?:0)>1)}
- var paid by remember(gid){mutableStateOf(edit?.paid()?.mapValues{rupees(it.value)}?:emptyMap())}
+ var paid by remember(gid){mutableStateOf<Map<String, String>>(edit?.paid()?.mapValues{rupees(it.value)}?:emptyMap())}
  var selected by remember(gid){mutableStateOf(edit?.amounts("shares")?.keys?.toSet()?:members.map{it.id()}.toSet())}
  var mode by remember(gid){mutableStateOf(if(edit==null)SplitMode.Equal else SplitMode.Exact)}
- var shares by remember(gid){mutableStateOf(edit?.amounts("shares")?.mapValues{rupees(it.value)}?:emptyMap())}
+ var shares by remember(gid){mutableStateOf<Map<String, String>>(edit?.amounts("shares")?.mapValues{rupees(it.value)}?:emptyMap())}
  var page by remember{mutableStateOf("entry")}
  var err by remember{mutableStateOf("")}
  val ctx=LocalContext.current
